@@ -111,8 +111,8 @@ export const JoinReiHero = () => {
             <span>&gt; target </span>
             <span className="font-bold diamond-ice">diamond hand holders</span>
             <br />
-            <span>to </span>
-            <span className="text-primary">
+            <span>&gt;to </span>
+            <span className="growth-outcome">
               {outcome}
               <span className="animate-pulse">▌</span>
             </span>

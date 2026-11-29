@@ -119,6 +119,7 @@
 
 /* Rei theme (applied globally since this IS the Rei app) */
 .rei-theme {
+  --growth-accent: #ed565a;
   --background: 0 0% 4%;
   --foreground: 30 10% 93%;
   --card: 0 0% 8%;
@@ -143,6 +144,8 @@
   --shadow-elegant: 0 2px 8px -2px hsl(18 52% 82% / 0.15);
   --shadow-glow: 0 0 16px hsl(18 52% 82% / 0.1);
 }
+
+.rei-theme .growth-outcome { color: var(--growth-accent); }
 
 .rei-theme * {
   border-color: hsla(0, 0%, 100%, 0.08);
