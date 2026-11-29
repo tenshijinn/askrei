@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { HomeParallaxHero } from '@/components/joinrei/HomeParallaxHero';
 import { ScrollVideoHero } from '@/components/joinrei/ScrollVideoHero';
 import { HomeAggregation } from '@/components/joinrei/HomeAggregation';
 import { HomeReferral } from '@/components/joinrei/HomeReferral';
@@ -15,6 +16,7 @@ const JoinReiV2 = () => {
   }, [navigate]);
   return (
     <div className="rei-theme home-page h-screen overflow-y-scroll snap-y snap-mandatory scrollbar-hide bg-background">
+      <HomeParallaxHero />
       <ScrollVideoHero />
       <HomeAggregation />
       <HomeAgentTabs />
