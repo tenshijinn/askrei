@@ -167,7 +167,7 @@ export const HomeParallaxHero = () => {
             </div>
           </div>
           <div className="rh-stat rh-load" style={{ animationDelay: '.29s' }}>
-            <div className="k">Range{stats?.priced ? ` · last ${stats.priced}` : ''}
+            <div className="k">MIN-MAX BOUNTY
               <svg {...icon}><path d="M4 12h16" /><circle cx="7" cy="12" r="2.2" /><circle cx="17" cy="12" r="2.2" /></svg>
             </div>
             <div>
@@ -179,6 +179,7 @@ export const HomeParallaxHero = () => {
                   </>
                 ) : '—'}
               </div>
+              <div className="m">{stats?.priced ? <>Range over last <b>{stats.priced}</b></> : '\u00a0'}</div>
             </div>
           </div>
           <div className="rh-stat rh-load" style={{ animationDelay: '.36s' }}>
