@@ -111,7 +111,8 @@ export const HeroNav = () => {
               <svg className="rh-chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M2 3.5l3 3 3-3" /></svg>
             </button>
             <ul className="rh-menu" role="menu">
-              <li role="none"><Link role="menuitem" to="/diamond">Promote Bounty <small>Get your bounty in front of hunters</small></Link></li>
+              <li role="none"><Link role="menuitem" to="/joinrei">Promote Bounty <small>Get your bounty in front of hunters</small></Link></li>
+              <li role="none"><Link role="menuitem" to="/diamond">Scan 'Diamond Hand' Wallet <small>Check a wallet’s holding and selling patterns</small></Link></li>
               <li role="none"><Link role="menuitem" to="/agents">Use Agents <small>Put Rei agents to work on your project</small></Link></li>
             </ul>
           </li>
@@ -135,7 +136,8 @@ export const HeroNav = () => {
                 <li><Link to="/ask">Try Rei <span>→</span></Link></li>
                 <li><button type="button" onClick={goHow}>How Rei Works <span>↓</span></button></li>
                 <li><Link to="/earn">Earning Calculator <span>→</span></Link></li>
-                <li><Link to="/diamond">Promote Bounty <span>→</span></Link></li>
+                <li><Link to="/joinrei">Promote Bounty <span>→</span></Link></li>
+                <li><Link className="rh-scan-link" to="/diamond">Scan 'Diamond Hand' Wallet <small>Check a wallet’s holding and selling patterns</small></Link></li>
                 <li><Link to="/agents">Use Agents <span>→</span></Link></li>
               </ul>
             </div>

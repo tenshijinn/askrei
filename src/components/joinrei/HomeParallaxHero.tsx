@@ -121,10 +121,6 @@ export const HomeParallaxHero = () => {
 
   const stats = feed?.stats;
   const latest = feed?.latest;
-  const hasRange = stats?.lowest != null && stats?.highest != null && stats.average != null;
-  const marker = hasRange && stats.highest! > stats.lowest!
-    ? Math.min(100, Math.max(0, ((stats.average! - stats.lowest!) / (stats.highest! - stats.lowest!)) * 100))
-    : 50;
   const count = totals?.lifetime_bounties ?? null;
   const worth = totals?.lifetime_value_usd != null && Number(totals.lifetime_value_usd) > 0
     ? compactUsd(Number(totals.lifetime_value_usd))
@@ -156,7 +152,7 @@ export const HomeParallaxHero = () => {
               <div className="v">
                 {latest ? <><span className="u">{latest.prefix}</span>{latest.value}<span className="u">{latest.suffix}</span></> : '—'}
               </div>
-              <div className="m">{feed?.latestAt ? <><span className="live" />synced <Ago iso={feed.latestAt} /></> : '\u00a0'}</div>
+              <div className="m">{feed?.latestAt ? <>synced <Ago iso={feed.latestAt} /></> : '\u00a0'}</div>
             </div>
           </div>
           <div className="rh-stat rh-load" style={{ animationDelay: '.22s' }}>
@@ -176,17 +172,12 @@ export const HomeParallaxHero = () => {
             </div>
             <div>
               <div className="v">
-                {hasRange ? (
+                {stats?.lowest != null && stats.highest != null ? (
                   <>
-                    <span className="u">$</span>{formatAverageUsd(stats.lowest!).slice(1)}
-                    <span className="u"> – $</span>{formatAverageUsd(stats.highest!).slice(1)}
+                    <span className="u">$</span>{formatAverageUsd(stats.lowest).slice(1)}
+                    <span className="u"> – $</span>{formatAverageUsd(stats.highest).slice(1)}
                   </>
                 ) : '—'}
-              </div>
-              <div className="rh-range">
-                <span className="bar">
-                  {hasRange ? <i style={{ left: `${marker}%` }} title={`avg ${formatAverageUsd(stats.average!)}`} /> : null}
-                </span>
               </div>
             </div>
           </div>
