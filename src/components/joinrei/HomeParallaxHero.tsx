@@ -1,3 +1,4 @@
+import { HomeTypeTitle } from './HomeTypeTitle';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import heroBack from '@/assets/joinrei/hero-back-1.webp.asset.json';
@@ -209,16 +210,16 @@ export const HomeParallaxHero = () => {
               </p>
             ) : null}
           </div>
-          <Link className="rh-btn rh-load" style={{ animationDelay: '.45s' }} to="/ask">
+          <Link className="rh-btn rh-load" style={{ animationDelay: '.45s' }} to="/rei">
             <span className="arr" aria-hidden="true">&gt;</span> Start Search
           </Link>
         </div>
 
         <div className="rh-col right" ref={chatColRef}>
-          <h1 className="rh-h1 rh-load" style={{ animationDelay: '.25s' }}>
-            <span className="ln">find bounties, earn crypto</span>
-            <span className="ln">in one chatbot — just <span className="hl">AskRei</span></span>
-          </h1>
+          <HomeTypeTitle as="h1" className="rh-h1">
+            find bounties, earn crypto{' '}<br />
+            in one chatbot — just <span className="hl">AskRei</span>
+          </HomeTypeTitle>
           <HeroChatPreview bounties={feed?.bounties ?? []} average={stats?.average ?? null} priced={stats?.priced ?? 0} />
         </div>
       </div>

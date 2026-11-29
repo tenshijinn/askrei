@@ -1,20 +1,16 @@
+import { HomeTypeTitle } from './HomeTypeTitle';
 import { useState, useEffect } from 'react';
 import { ScrollFadeIn } from './ScrollFadeIn';
 import reiFlowDiagram from '@/assets/joinrei/rei-aggregation-home.png';
 
-const rotatingPhrases = ['Campaign Platforms', 'Across Chains', 'Communities'];
+const rotatingPhrases = ['campaign platforms', 'across chains', 'communities'];
 
 export const HomeAggregation = () => {
   const [phraseIndex, setPhraseIndex] = useState(0);
-  const [fade, setFade] = useState(true);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setFade(false);
-      setTimeout(() => {
-        setPhraseIndex((prev) => (prev + 1) % rotatingPhrases.length);
-        setFade(true);
-      }, 300);
+      setPhraseIndex((prev) => (prev + 1) % rotatingPhrases.length);
     }, 3000);
     return () => clearInterval(interval);
   }, []);
@@ -23,15 +19,14 @@ export const HomeAggregation = () => {
     <section className="min-h-screen snap-start relative flex items-center justify-center overflow-hidden bg-black py-10">
       <div className="container mx-auto px-8 lg:px-16 flex flex-col h-full justify-center">
         <ScrollFadeIn>
-          <h2 className="text-[2rem] md:text-[2.25rem] lg:text-[2.5rem] xl:text-[2.75rem] font-light text-primary text-center leading-tight mb-6">
+          <HomeTypeTitle as="h2" className="text-[2rem] md:text-[2.25rem] lg:text-[2.5rem] xl:text-[2.75rem] font-light text-primary text-center leading-tight mb-6">
             Find Campaigns from Across{' '}
             <span 
-              className={`inline-block transition-opacity duration-300 ${fade ? 'opacity-100' : 'opacity-0'}`}
-              style={{ color: '#ed565a' }}
+              className="text-home-accent"
             >
               {rotatingPhrases[phraseIndex]}
             </span>
-          </h2>
+          </HomeTypeTitle>
         </ScrollFadeIn>
 
         <ScrollFadeIn delay={200}>

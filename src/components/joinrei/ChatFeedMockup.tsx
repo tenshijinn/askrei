@@ -56,7 +56,7 @@ export const ChatFeedMockup = () => (
             <div className="min-w-0 flex-1">
               <p className="text-[12px] text-cream truncate">{b.title}</p>
               <p className="text-[10px] text-cream/40 truncate">{b.org}</p>
-              <span className="inline-block mt-1.5 px-2 py-0.5 rounded-full border border-[#ed565a]/40 text-[9px] text-[#ed565a]">
+              <span className="home-pill mt-1.5">
                 {b.reward}
               </span>
             </div>

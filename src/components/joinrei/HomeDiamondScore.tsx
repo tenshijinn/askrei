@@ -1,11 +1,7 @@
+import { HomePill as Pill } from './HomePill';
+import { HomeTypeTitle } from './HomeTypeTitle';
 import { ScrollFadeIn } from './ScrollFadeIn';
 
-const Pill = ({ children, icon }: { children: React.ReactNode; icon: React.ReactNode }) => (
-  <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#181818] border border-primary/20">
-    {icon}
-    <span className="text-xs text-cream/80 font-mono">{children}</span>
-  </div>
-);
 
 const POINTS = [
   {
@@ -47,8 +43,8 @@ const BREAKDOWN = [
 ];
 
 const WalletChip = ({ net, addr }: { net: string; addr: string }) => (
-  <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#161618] px-2 py-1 text-[10px] font-mono text-cream/70">
-    <span className="rounded bg-[#2a2a2c] px-1.5 py-0.5 text-[8px] tracking-wider text-cream/60">{net}</span>
+  <span className="home-pill">
+    <span>{net}</span>
     {addr}
   </span>
 );
@@ -108,9 +104,9 @@ export const HomeDiamondScore = () => (
 
       <div className="space-y-6 order-2 px-8 lg:px-16">
         <ScrollFadeIn>
-          <h2 className="text-[2rem] md:text-[2.25rem] lg:text-[2.5rem] xl:text-[2.75rem] font-light text-primary leading-[1.2]">
-            Your <span style={{ color: '#ed565a' }}>Diamond Score</span> gets you paid.
-          </h2>
+          <HomeTypeTitle as="h2" className="text-[2rem] md:text-[2.25rem] lg:text-[2.5rem] xl:text-[2.75rem] font-light text-primary leading-[1.2]">
+            Your <span className="text-home-accent">Diamond Score</span> gets you paid.
+          </HomeTypeTitle>
         </ScrollFadeIn>
 
         <ScrollFadeIn delay={100}>

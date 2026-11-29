@@ -1,5 +1,6 @@
+import { HomePill as Pill } from './HomePill';
+import { HomeTypeTitle } from './HomeTypeTitle';
 import { useEffect, useRef, useState } from 'react';
-import { ScrollFadeIn } from './ScrollFadeIn';
 import { ChatFeedMockup } from './ChatFeedMockup';
 import twitterVerifiedBadge from '@/assets/joinrei/twitter-verified-badge.png';
 import agentVideo from '@/assets/joinrei/rei-on-X.webm.asset.json';
@@ -8,12 +9,6 @@ const TAB_DURATION = 8000;
 
 type Tab = 'chatbot' | 'agent';
 
-const Pill = ({ children, icon }: { children: React.ReactNode; icon: React.ReactNode }) => (
-  <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#181818] border border-primary/20">
-    {icon}
-    <span className="text-xs text-cream/80 font-mono">{children}</span>
-  </div>
-);
 
 /** Video that plays forward, then reverses, indefinitely. */
 const PingPongVideo = () => {
@@ -118,9 +113,9 @@ export const HomeAgentTabs = () => {
         <div className="space-y-6 order-2 px-8 lg:px-16">
           {tab === 'chatbot' ? (
             <div className="space-y-6 animate-fade-in">
-              <h2 className="text-[2rem] md:text-[2.25rem] lg:text-[2.5rem] xl:text-[2.75rem] font-light text-primary leading-[1.2]">
+              <HomeTypeTitle as="h2" className="text-[2rem] md:text-[2.25rem] lg:text-[2.5rem] xl:text-[2.75rem] font-light text-primary leading-[1.2]">
                 AskRei Bounty Chatbot.
-              </h2>
+              </HomeTypeTitle>
 
               <p className="text-sm md:text-base font-mono text-primary/70 leading-relaxed">
                 Just chat with the AskRei Chatbot and she finds bounties that match your skills. The
@@ -171,16 +166,16 @@ export const HomeAgentTabs = () => {
             </div>
           ) : (
             <div className="space-y-6 animate-fade-in">
-              <h2 className="text-[2rem] md:text-[2.25rem] lg:text-[2.5rem] xl:text-[2.75rem] font-light text-primary leading-[1.2]">
+              <HomeTypeTitle as="h2" className="text-[2rem] md:text-[2.25rem] lg:text-[2.5rem] xl:text-[2.75rem] font-light text-primary leading-[1.2]">
                 Your AI Agent KOL
-              </h2>
+              </HomeTypeTitle>
 
               <p className="text-sm md:text-base font-mono text-primary/70 leading-relaxed">
                 @AskRei_ is an Automated AI Agent KOL that lives on X.
               </p>
 
               <div className="space-y-3">
-                <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[#ed565a]">Rei Utility</h3>
+                <HomeTypeTitle as="h3" className="text-xs font-mono uppercase tracking-[0.2em] text-[#ed565a]">Rei Utility</HomeTypeTitle>
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   {[
                     { label: 'Bounties & Deadline Reminders', d: 'M12 6v6l4 2M12 2a10 10 0 100 20 10 10 0 000-20z' },

@@ -1,7 +1,7 @@
+import { HomeTypeTitle } from './HomeTypeTitle';
 import { useEffect, useRef, useState } from 'react';
 import { ScrollFadeIn } from './ScrollFadeIn';
 import reiLogo from '@/assets/joinrei/rei-logo.png';
-import twitterVerifiedBadge from '@/assets/joinrei/twitter-verified-badge.png';
 import arubaito from '@/assets/joinrei/logo-bar-arubaito.png';
 import ignyte from '@/assets/joinrei/logo-bar-ignyte.png';
 import solanaFoundation from '@/assets/joinrei/logo-bar-solana-foundation.png';
@@ -45,42 +45,13 @@ const TxStack = ({ frameIndex }: { frameIndex: number }) => (
 );
 
 
-const SimplePill = ({ label }: { label: string }) => (
-  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#181818] border border-primary/20">
-    <span className="text-xs text-cream/80 font-mono">{label}</span>
-  </div>
-);
-
-const VerifiedLoginPill = () => (
-  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#181818] border border-primary/20">
-    <svg className="h-3.5 w-3.5 text-cream" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-    <img src={twitterVerifiedBadge} alt="" className="h-3.5 w-3.5 object-contain" />
-    <span className="text-xs text-cream/80 font-mono">Verified Login</span>
-  </div>
-);
-
-const MatchesSkillsPill = () => (
-  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#181818] border border-primary/20">
-    <svg className="h-3.5 w-3.5 text-cream" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-      <rect x="3" y="3" width="18" height="18" rx="2" />
-      <path d="M9 12l2 2 4-4" />
-      <line x1="3" y1="9" x2="21" y2="9" />
-    </svg>
-    <span className="text-xs text-cream/80 font-mono">Matched to You</span>
-  </div>
-);
-
 const MiniFrame = ({
   title,
   children,
-  extra,
   icon,
 }: {
   title: string;
   children: React.ReactNode;
-  extra?: React.ReactNode;
   icon?: string;
 }) => (
   <div className="rounded-xl border-[0.5px] border-white/10 p-4 bg-[#141414]/60 backdrop-blur-sm flex items-center gap-4 h-full min-h-[150px]">
@@ -96,9 +67,8 @@ const MiniFrame = ({
     )}
 
     <div className="min-w-0 flex-1 text-left flex flex-col justify-center">
-      <h3 className="text-sm md:text-base font-light leading-tight mb-1" style={{ color: '#898377' }}>{title}</h3>
-      <p className="text-[11px] md:text-xs font-mono leading-relaxed" style={{ color: '#898377' }}>{children}</p>
-      {extra && <div className="mt-2 flex flex-wrap gap-2">{extra}</div>}
+      <HomeTypeTitle as="h3" className="text-sm md:text-base font-light leading-tight mb-1 text-home-scroll-copy">{title}</HomeTypeTitle>
+      <p className="text-[11px] md:text-xs font-mono leading-relaxed text-home-scroll-copy">{children}</p>
     </div>
   </div>
 
@@ -208,19 +178,16 @@ const LeftPanelTrack = () => (
   <div className="flex flex-col text-primary">
     {/* Block 1: single centred line */}
     <div className="h-screen w-full flex items-center justify-center px-8 lg:px-12 xl:px-16">
-      <p
-        className="text-center text-lg sm:text-xl lg:text-2xl text-primary"
-        style={{ fontFamily: "Consolas, 'SF Mono', Menlo, monospace" }}
-      >
+      <HomeTypeTitle className="text-center text-lg sm:text-xl lg:text-2xl text-primary home-consolas">
         find a 1000 bounties in your chat
-      </p>
+      </HomeTypeTitle>
     </div>
 
     {/* Block 2: Logo bar — centered */}
     <div className="h-screen w-full flex flex-col justify-center items-center px-8 lg:px-12 xl:px-16">
-      <h2 className="text-xs font-mono text-primary/50 tracking-widest uppercase mb-12 text-center">
+      <HomeTypeTitle as="h2" className="text-xs font-mono text-primary/50 tracking-widest uppercase mb-12 text-center">
         Backed by
-      </h2>
+      </HomeTypeTitle>
       <div className="flex flex-col gap-12 items-center justify-center w-full">
         <a href="https://arubaito.app" target="_blank" rel="noopener noreferrer" className="opacity-90 hover:opacity-100 transition-opacity">
           <img src={arubaito} alt="Arubaito" className="h-12 lg:h-14 w-auto object-contain" />
@@ -233,29 +200,21 @@ const LeftPanelTrack = () => (
     {/* Block 3: How it works — centered */}
     <div className="h-screen w-full flex flex-col justify-center items-center px-8 lg:px-12 xl:px-16">
       <ScrollFadeIn>
-        <h2 className="text-[1.5rem] md:text-[1.75rem] lg:text-[2rem] font-light leading-tight mb-4 text-center" style={{ color: '#898377' }}>
+        <HomeTypeTitle as="h2" className="text-[1.5rem] md:text-[1.75rem] lg:text-[2rem] font-light leading-tight mb-4 text-center text-home-scroll-copy">
           How it works
-        </h2>
+        </HomeTypeTitle>
       </ScrollFadeIn>
       <div className="flex flex-col gap-2.5 w-full max-w-md mx-auto">
         <ScrollFadeIn delay={100}>
           <MiniFrame
             icon={hiwIcon1.url}
             title="1000 Bounties in Your Chat"
-            extra={
-              <>
-                <SimplePill label="Galxe" />
-                <SimplePill label="Zealy" />
-                <SimplePill label="TaskOn" />
-                <SimplePill label="Earn" />
-              </>
-            }
           >
             Rei aggregates bounties for you, just ask "what's the latest bounties?".
           </MiniFrame>
         </ScrollFadeIn>
         <ScrollFadeIn delay={200}>
-          <MiniFrame icon={hiwIcon2.url} title="Bounties match your skills." extra={<MatchesSkillsPill />}>
+          <MiniFrame icon={hiwIcon2.url} title="Bounties match your skills.">
             SkillSync reveals bounties matched to your skills and wallet activity
           </MiniFrame>
         </ScrollFadeIn>
@@ -263,11 +222,6 @@ const LeftPanelTrack = () => (
           <MiniFrame
             icon={hiwIcon3.url}
             title="Get verified, Get prioritised."
-            extra={
-              <>
-                <VerifiedLoginPill />
-              </>
-            }
           >
             Higher Diamond Hand Score matches you to better bounties.
           </MiniFrame>

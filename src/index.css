@@ -151,6 +151,11 @@
 /* Static grain sits in the background paint layer, never above text or media.
    Match the existing home-only dark surfaces without changing their colors. */
 .home-page {
+  --home-pill-background: #181818;
+  --home-pill-border: hsl(var(--primary) / .2);
+  --home-pill-foreground: hsl(var(--foreground) / .8);
+  --home-accent: #ed565a;
+  --home-scroll-copy: #898377;
   --home-grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='grain' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch' seed='17'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.09'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath fill='none' filter='url(%23grain)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
 }
 
@@ -478,8 +483,8 @@
 .rh-col.left { grid-column: 1; grid-row: 2; align-self: center; padding-bottom: 8vh; }
 .rh-col.right { grid-column: 3; grid-row: 2; align-self: end; justify-self: end; width: 100%; max-width: 400px; }
 .rh-term { font-family: var(--rh-mono); font-size: clamp(14px, 1.2vw, 17px); line-height: 1.55; color: var(--rh-cream); text-shadow: 0 1px 14px rgba(0,0,0,.6); }
-.rh-term p, .rh-h1 .ln { position: relative; padding-left: 2ch; }
-.rh-term p::before, .rh-h1 .ln::before { content: ">"; position: absolute; left: 0; color: rgba(238,230,211,.75); }
+.rh-term p { position: relative; padding-left: 2ch; }
+.rh-term p::before { content: ">"; position: absolute; left: 0; color: rgba(238,230,211,.75); }
 @media (min-width: 1101px) { .rh-term p { white-space: nowrap; } }
 .rh-term strong { font-weight: 600; }
 .rh-term .gap { margin-top: 1.3em; }
@@ -529,7 +534,7 @@
 .rh-bmeta { flex: 1; min-width: 0; }
 .rh-bmeta b { display: block; color: var(--rh-cream); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rh-bmeta .sub { display: block; font-size: 10.5px; color: rgba(238,230,211,.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.rh-reward { font-style: normal; display: inline-block; margin-top: 4px; font-size: 10px; padding: 1px 7px; border-radius: 4px; background: rgba(224,100,100,.15); color: var(--rh-coral); font-weight: 600; }
+.rh-reward { font-style: normal; margin-top: 4px; }
 .rh-bopen { font-size: 10.5px; color: rgba(238,230,211,.7); white-space: nowrap; } .rh-bcard:hover .rh-bopen { color: var(--rh-cream); }
 .rh-typing span { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: rgba(238,230,211,.6); margin-right: 3px; animation: rh-blink 1s infinite; }
 .rh-typing span:nth-child(2) { animation-delay: .15s; } .rh-typing span:nth-child(3) { animation-delay: .3s; }
@@ -566,3 +571,21 @@
   .rh *, .rh *::before, .rh *::after { transition: none !important; animation: none !important; }
   .rh-load { opacity: 1; transform: none; }
 }
+
+.home-page .home-type-title { text-transform: none; letter-spacing: 0; }
+.home-page .text-home-accent { color: var(--home-accent); }
+.home-page .text-home-scroll-copy { color: var(--home-scroll-copy); }
+.home-page .home-consolas { font-family: Consolas, 'SF Mono', Menlo, monospace; }
+.home-type-hidden { visibility: hidden; }
+.home-title-prompt { font-family: Consolas, 'SF Mono', Menlo, monospace; }
+.home-page .home-pill {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
+  min-height: 30px; padding: 6px 12px; border-radius: 9999px;
+  background-color: var(--home-pill-background); border: 1px solid var(--home-pill-border);
+  color: var(--home-pill-foreground); font: 400 12px/16px Consolas, 'SF Mono', Menlo, monospace;
+  letter-spacing: 0; font-style: normal; text-align: left;
+}
+.home-page .home-pill > span { min-width: 0; overflow-wrap: anywhere; }
+.home-page .home-pill svg, .home-page .home-pill img { width: 14px; height: 14px; flex-shrink: 0; color: inherit; }
+.home-page .home-pill > span:has(svg) { display: inline-flex; }
+.home-page .home-pill[data-active="false"] { opacity: .6; }

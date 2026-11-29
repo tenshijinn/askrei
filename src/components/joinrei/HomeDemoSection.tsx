@@ -1,3 +1,4 @@
+import { HomeTypeTitle } from './HomeTypeTitle';
 import { useState, useEffect, useRef } from 'react';
 import { ScrollFadeIn } from './ScrollFadeIn';
 import twitterVerifiedBadge from '@/assets/joinrei/twitter-verified-badge.png';
@@ -149,13 +150,11 @@ const OnboardingMockup = ({ active, reduced }: { active: boolean; reduced: boole
             <span className="text-[10px] text-cream/40 font-mono mb-2 block">Select Roles</span>
             <div className="flex flex-wrap gap-1.5">
               {roles.map((role, i) => {
-                const on = i < activeRoles;
                 return (
                   <span
                     key={role}
-                    className={`px-2.5 py-1 rounded-full text-[10px] font-mono transition-all duration-300 ${
-                      on ? 'bg-[#ed565a]/20 border border-[#ed565a]/40 text-[#ed565a] scale-105' : 'bg-white/5 border border-white/10 text-cream/50'
-                    }`}
+                    className="home-pill"
+                    data-active={i < activeRoles}
                   >
                     {role}
                   </span>
@@ -282,7 +281,7 @@ const ChatMockup = ({ active, reduced }: { active: boolean; reduced: boolean }) 
 
           <div className="mt-auto flex flex-wrap gap-1.5">
             {['Find Tasks', 'My Points', 'Earnings'].map((action) => (
-              <span key={action} className="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[9px] text-cream/50 font-mono">
+              <span key={action} className="home-pill">
                 {action}
               </span>
             ))}
@@ -469,35 +468,35 @@ export const HomeDemoSection = () => {
     >
       <div className="container mx-auto px-8 lg:px-16">
         <ScrollFadeIn>
-          <h2 className="text-[2rem] md:text-[2.25rem] lg:text-[2.5rem] xl:text-[2.75rem] font-light text-primary text-center mb-16">
+          <HomeTypeTitle as="h2" className="text-[2rem] md:text-[2.25rem] lg:text-[2.5rem] xl:text-[2.75rem] font-light text-primary text-center mb-16">
             How to Use
-          </h2>
+          </HomeTypeTitle>
         </ScrollFadeIn>
 
         <div className="grid md:grid-cols-3 gap-16 lg:gap-20 max-w-6xl mx-auto">
           <ScrollFadeIn delay={0}>
             <div className="flex flex-col items-center text-center">
-              <h3 className="text-xl font-light text-cream font-mono mb-4">
+              <HomeTypeTitle as="h3" className="text-xl font-light text-cream font-mono mb-4">
                 Signup
-              </h3>
+              </HomeTypeTitle>
               <OnboardingMockup active={isActive} reduced={reduced} />
             </div>
           </ScrollFadeIn>
 
           <ScrollFadeIn delay={150}>
             <div className="flex flex-col items-center text-center">
-              <h3 className="text-xl font-light text-cream font-mono mb-4">
+              <HomeTypeTitle as="h3" className="text-xl font-light text-cream font-mono mb-4">
                 Find Tasks
-              </h3>
+              </HomeTypeTitle>
               <ChatMockup active={isActive} reduced={reduced} />
             </div>
           </ScrollFadeIn>
 
           <ScrollFadeIn delay={300}>
             <div className="flex flex-col items-center text-center">
-              <h3 className="text-xl font-light text-cream font-mono mb-4">
+              <HomeTypeTitle as="h3" className="text-xl font-light text-cream font-mono mb-4">
                 Promote Bounty
-              </h3>
+              </HomeTypeTitle>
               <PostTaskMockup active={isActive} reduced={reduced} />
             </div>
           </ScrollFadeIn>

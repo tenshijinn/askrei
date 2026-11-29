@@ -140,7 +140,7 @@ export const HeroChatPreview = ({ bounties, average, priced }: Props) => {
               <span className="rh-bmeta">
                 <b>{b.title}</b>
                 {b.company ? <span className="sub">{b.company}</span> : null}
-                {b.compensation ? <em className="rh-reward">{b.compensation}</em> : null}
+                {b.compensation ? <em className="rh-reward home-pill">{b.compensation}</em> : null}
               </span>
               <span className="rh-bopen">Open ↗</span>
             </Link>

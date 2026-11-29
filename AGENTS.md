@@ -7,3 +7,4 @@
 - Keep the home page bounty calculations in `src/lib/bountyAverage.ts`, so the hero stats and tests share reward parsing; the hero's average and range use the latest 100 public-feed rows, read once in `src/components/joinrei/useHeroStats.ts` together with the chat preview's bounties so every hero figure comes from the same live data; retired hero cards go to `archive/`, not deleted.
 - Scope home-page grain to `.home-page` in global CSS and paint it as a static background layer, so text, media, interactions and other routes remain unaffected.
 - Scope the home page's first hero (`HomeParallaxHero`) styles under `.rh` in global CSS with its own `Inter Variable` font family, so the ported design cannot change fonts or elements on other sections and routes.
+- Use HomeTypeTitle for home section headings and HomePill/home-pill for home badges, scoped to .home-page, so typing transitions reserve layout and pill styling stays consistent without affecting other routes.
