@@ -1,10 +1,8 @@
 import { HomeTypeTitle } from './HomeTypeTitle';
+import { HomeBacking } from './HomeBacking';
 import { useEffect, useRef, useState } from 'react';
 import { ScrollFadeIn } from './ScrollFadeIn';
 import reiLogo from '@/assets/joinrei/rei-logo.png';
-import arubaito from '@/assets/joinrei/logo-bar-arubaito.png';
-import ignyte from '@/assets/joinrei/logo-bar-ignyte.png';
-import solanaFoundation from '@/assets/joinrei/logo-bar-solana-foundation.png';
 import txSolAsset from '@/assets/joinrei/tx-sol.png.asset.json';
 import txUsdgAsset from '@/assets/joinrei/tx-usdg.png.asset.json';
 import txUsdcAsset from '@/assets/joinrei/tx-usdc.png.asset.json';
@@ -183,22 +181,13 @@ const LeftPanelTrack = () => (
       </HomeTypeTitle>
     </div>
 
-    {/* Block 2: Logo bar — centered */}
+    {/* Block 2: Platform coverage and backing credentials */}
     <div className="h-screen w-full flex flex-col justify-center items-center px-8 lg:px-12 xl:px-16">
-      <HomeTypeTitle as="h2" className="text-xs font-mono text-primary/50 tracking-widest uppercase mb-12 text-center">
-        Backed by
-      </HomeTypeTitle>
-      <div className="flex flex-col gap-12 items-center justify-center w-full">
-        <a href="https://arubaito.app" target="_blank" rel="noopener noreferrer" className="opacity-90 hover:opacity-100 transition-opacity">
-          <img src={arubaito} alt="Arubaito" className="h-12 lg:h-14 w-auto object-contain" />
-        </a>
-        <img src={ignyte} alt="IGNYTE - 1 of 15 / 3000" className="h-12 lg:h-14 w-auto object-contain opacity-90" />
-        <img src={solanaFoundation} alt="Solana Foundation" className="h-12 lg:h-14 w-auto object-contain opacity-90" />
-      </div>
+      <HomeBacking />
     </div>
 
     {/* Block 3: How it works — centered */}
-    <div className="h-screen w-full flex flex-col justify-center items-center px-8 lg:px-12 xl:px-16">
+    <div className="h-screen w-full flex flex-col justify-center items-center px-8 lg:px-12 xl:px-16 overflow-hidden">
       <ScrollFadeIn>
         <HomeTypeTitle as="h2" className="text-[1.5rem] md:text-[1.75rem] lg:text-[2rem] font-light leading-tight mb-4 text-center text-home-scroll-copy">
           How it works

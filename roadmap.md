@@ -7,3 +7,5 @@
 - [x] Home: link Start Search to /rei, apply lowercase prompted typing section titles, standardize pills, and remove the specified How it works pills; verify desktop and mobile.
 - [x] Correct all home pills to the original How it works style, update the Diamond Hand title in Diamond blue, and left-align the two-line sharing title; verify desktop and mobile.
 - [x] Split the home Diamond title, replace its mockup with the cleaned uploaded card image, and restore typing rotation of the aggregation title ending; verify desktop and mobile.
+- [x] Rebuild the home backing scroll stage with platform logo rows and credential logos from the reference; verify desktop and mobile.
+- [x] Include the reference's Arubaito producer credit as the user-confirmed exception to the no-Arubaito branding rule.
