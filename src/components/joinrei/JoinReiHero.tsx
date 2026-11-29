@@ -11,7 +11,7 @@ import { scrollToLastSection } from './scrollHelpers';
 const desktopBg = desktopBgAsset.url;
 const mobileBg = mobileBgAsset.url;
 
-const outcomes = ['Reduce User Churn', 'Reduce CAC', 'Increase LTV'];
+const outcomes = ['reduce user churn', 'reduce cac', 'increase ltv'];
 
 const tickerLogos = [
   { src: arubaito, alt: 'Arubaito - Private Members Network Club', href: 'https://arubaito.app' },
@@ -103,16 +103,16 @@ export const JoinReiHero = () => {
         <img src={mobileBg} alt="Rei's Diamond wallet behaviour score" className="w-full h-full object-cover object-center" />
       </div>
 
-      <div className="w-full lg:w-[55%] h-full p-8 lg:p-12 xl:p-16 relative z-10 flex flex-col">
-        <div className="pt-2">
-          <h1 className="text-[2rem] md:text-[2.25rem] lg:text-[2.5rem] xl:text-[2.75rem] font-bold leading-[1.15] tracking-tight text-primary">
-            <span>Your Crypto Growth AI.</span>
+      <div className="w-full lg:w-[70%] h-full p-8 lg:p-12 xl:p-16 relative z-10 flex flex-col">
+        <div className="pt-24 lg:pt-2">
+          <h1 className="text-[2rem] md:text-[2.25rem] lg:text-[2.5rem] xl:text-[2.75rem] font-bold leading-[1.15] text-primary">
+            <span>&gt; your crypto growth ai.</span>
             <br />
-            <span>Target </span>
-            <span className="font-bold">Diamond Hand Holders</span>
+            <span>&gt; target </span>
+            <span className="font-bold diamond-ice">diamond hand holders</span>
             <br />
             <span>to </span>
-            <span style={{ color: '#ed565a' }}>
+            <span className="text-primary">
               {outcome}
               <span className="animate-pulse">▌</span>
             </span>
@@ -122,15 +122,13 @@ export const JoinReiHero = () => {
             className={`mt-6 text-sm md:text-base font-mono leading-relaxed transition-opacity duration-500 max-w-lg text-primary ${headlineComplete ? 'opacity-100' : 'opacity-0'}`}
           >
             <p>
-              Cut your marketing cost by
+              cut your marketing cost by eliminating
               <br />
-              promoting your project with <strong className="font-bold">Rei AI</strong>.
+              <strong className="font-bold">farmers</strong>,{' '}
+              <strong className="font-bold">paper-hands</strong> &amp;{' '}
+              <strong className="font-bold">sybils</strong>
               <br />
-              Rei blocks <strong className="font-bold">Farmers</strong>,{' '}
-              <strong className="font-bold">Paper-hands</strong> and{' '}
-              <strong className="font-bold">Sybils</strong>
-              <br />
-              with a user <strong className="font-bold">Diamond Hand Score</strong>.
+              with Rei AI's <strong className="font-bold diamond-ice">Diamond Hand Score</strong>.
             </p>
             <p className="mt-4 flex flex-wrap items-center gap-2">
               <span className={pill}>
