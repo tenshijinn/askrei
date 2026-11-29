@@ -105,7 +105,7 @@ export const HomeDiamondScore = () => (
       <div className="space-y-6 order-2 px-8 lg:px-16">
         <ScrollFadeIn>
           <HomeTypeTitle as="h2" className="text-[2rem] md:text-[2.25rem] lg:text-[2.5rem] xl:text-[2.75rem] font-light text-primary leading-[1.2]">
-            Your <span className="text-home-accent">Diamond Score</span> gets you paid.
+            Your <span className="diamond-ice">Diamond Hand Score</span> gets you paid.
           </HomeTypeTitle>
         </ScrollFadeIn>
 
@@ -119,7 +119,7 @@ export const HomeDiamondScore = () => (
         <div className="flex flex-wrap items-center gap-4 pt-2">
           {POINTS.map((p, i) => (
             <ScrollFadeIn key={p.title} delay={200 + i * 100}>
-              <Pill icon={<span className="text-[#ed565a]">{p.icon}</span>}>{p.title}</Pill>
+              <Pill icon={p.icon}>{p.title}</Pill>
             </ScrollFadeIn>
           ))}
         </div>

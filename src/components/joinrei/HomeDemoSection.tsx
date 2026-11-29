@@ -218,16 +218,16 @@ const ChatMockup = ({ active, reduced }: { active: boolean; reduced: boolean }) 
         <div className="flex items-center justify-between px-4 py-2 border-b border-white/5">
           <span className="text-[10px] text-cream/40 font-mono">rei://chat</span>
           <div className="flex gap-1.5">
-            <span className="text-[9px] px-2 py-0.5 rounded bg-[#ed565a]/20 text-[#ed565a] font-mono">Talent</span>
+            <span className="home-pill">Talent</span>
           </div>
         </div>
 
-        <div className="flex-1 p-4 flex flex-col gap-3 overflow-hidden">
+        <div className="flex-1 min-h-0 p-4 flex flex-col gap-3 overflow-y-auto">
           {phase === 0 && <TypingDots />}
 
           {phase >= 1 && (
             <div className="flex items-start gap-2 animate-fade-in">
-              <span className="shrink-0 text-[9px] px-2 py-0.5 rounded bg-[#ed565a]/20 text-[#ed565a] font-mono border border-[#ed565a]/30">Rei</span>
+              <span className="home-pill">Rei</span>
               <p className="text-[11px] text-cream/80 font-mono leading-relaxed text-left">Hey! I found 3 tasks matching your skills in Community & Design.</p>
             </div>
           )}
@@ -256,7 +256,7 @@ const ChatMockup = ({ active, reduced }: { active: boolean; reduced: boolean }) 
           {phase >= 4 && (
             <div className="flex items-start gap-2 justify-end animate-fade-in">
               <p className="text-[11px] text-blue-300 font-mono leading-relaxed text-right">Show me the Galxe quest details</p>
-              <span className="shrink-0 text-[9px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-mono border border-blue-500/30">You</span>
+              <span className="home-pill">You</span>
             </div>
           )}
 
@@ -264,14 +264,14 @@ const ChatMockup = ({ active, reduced }: { active: boolean; reduced: boolean }) 
 
           {phase >= 6 && (
             <div className="flex items-start gap-2 animate-fade-in">
-              <span className="shrink-0 text-[9px] px-2 py-0.5 rounded bg-[#ed565a]/20 text-[#ed565a] font-mono border border-[#ed565a]/30">Rei</span>
+              <span className="home-pill">Rei</span>
               <p className="text-[11px] text-cream/80 font-mono leading-relaxed text-left">Sure! Here's the breakdown...</p>
             </div>
           )}
 
           {phase >= 7 && (
             <div className="flex items-start gap-2 animate-fade-in">
-              <span className="shrink-0 text-[9px] px-2 py-0.5 rounded bg-[#ed565a]/20 text-[#ed565a] font-mono border border-[#ed565a]/30">Rei</span>
+              <span className="home-pill">Rei</span>
               <div className="px-2.5 py-1.5 rounded-lg bg-[#ed565a]/10 border border-[#ed565a]/30">
                 <p className="text-[10px] text-[#ed565a] font-mono leading-relaxed text-left underline">galxe.com/quest/dao-activation</p>
                 <p className="text-[9px] text-green-400/80 font-mono mt-0.5 text-left">0.5 SOL + 250 XP</p>
@@ -355,20 +355,19 @@ const PostTaskMockup = ({ active, reduced }: { active: boolean; reduced: boolean
         <div className="flex items-center justify-between px-4 py-2 border-b border-white/5">
           <span className="text-[10px] text-cream/40 font-mono">rei://post-task</span>
           <div className="flex gap-1.5">
-            <span className="text-[9px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 font-mono">Employer</span>
+            <span className="home-pill">Employer</span>
           </div>
         </div>
 
-        <div className="flex-1 p-4 flex flex-col gap-3 overflow-hidden">
+        <div className="flex-1 min-h-0 p-4 flex flex-col gap-3 overflow-y-auto">
           <div>
             <span className="text-[10px] text-cream/40 font-mono mb-1.5 block text-left">Type</span>
             <div className="flex flex-wrap gap-1">
               {types.map((type, i) => (
                 <span
                   key={type}
-                  className={`px-2 py-0.5 rounded text-[9px] font-mono transition-all duration-300 ${
-                    i === typeIdx ? 'bg-[#ed565a]/20 border border-[#ed565a]/40 text-[#ed565a] scale-105' : 'bg-white/5 border border-white/10 text-cream/50'
-                  }`}
+                  className="home-pill"
+                  data-active={i === typeIdx}
                 >
                   {type}
                 </span>
@@ -419,9 +418,8 @@ const PostTaskMockup = ({ active, reduced }: { active: boolean; reduced: boolean
                 return (
                   <span
                     key={tag}
-                    className={`px-2 py-0.5 rounded text-[9px] font-mono transition-all duration-300 ${
-                      on ? 'bg-[#ed565a]/20 border border-[#ed565a]/40 text-[#ed565a] scale-105' : 'bg-white/5 border border-white/10 text-cream/50'
-                    }`}
+                    className="home-pill"
+                    data-active={on}
                   >
                     {tag}
                   </span>

@@ -153,7 +153,7 @@
 .home-page {
   --home-pill-background: #181818;
   --home-pill-border: hsl(var(--primary) / .2);
-  --home-pill-foreground: hsl(var(--foreground) / .8);
+  --home-pill-foreground: rgb(238 230 211 / .8);
   --home-accent: #ed565a;
   --home-scroll-copy: #898377;
   --home-grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='grain' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch' seed='17'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.09'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath fill='none' filter='url(%23grain)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
@@ -342,6 +342,7 @@
 }
 
 /* Diamond scanner: restrained terminal palette from the approved reference. */
+:root { --diamond-ice: 207 100% 87%; }
 .diamond-page {
   --background: 0 0% 4.3%;
   --foreground: 38 21% 93%;
@@ -580,12 +581,14 @@
 .home-title-prompt { font-family: Consolas, 'SF Mono', Menlo, monospace; }
 .home-page .home-pill {
   display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
-  min-height: 30px; padding: 6px 12px; border-radius: 9999px;
+  min-height: 30px; flex-shrink: 0; padding: 6px 12px; border-radius: 9999px;
   background-color: var(--home-pill-background); border: 1px solid var(--home-pill-border);
-  color: var(--home-pill-foreground); font: 400 12px/16px Consolas, 'SF Mono', Menlo, monospace;
+  background-image: var(--home-grain-image); background-size: 180px 180px;
+  color: var(--home-pill-foreground); font: 400 12px/16px ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
   letter-spacing: 0; font-style: normal; text-align: left;
 }
 .home-page .home-pill > span { min-width: 0; overflow-wrap: anywhere; }
+.home-page .home-pill > span:has(svg) { color: inherit; }
 .home-page .home-pill svg, .home-page .home-pill img { width: 14px; height: 14px; flex-shrink: 0; color: inherit; }
 .home-page .home-pill > span:has(svg) { display: inline-flex; }
-.home-page .home-pill[data-active="false"] { opacity: .6; }
+.home-page .home-pill[data-active="true"] { font-weight: 600; }
