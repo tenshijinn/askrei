@@ -8,4 +8,5 @@
 - Scope home-page grain to `.home-page` in global CSS and paint it as a static background layer, so text, media, interactions and other routes remain unaffected.
 - Scope the home page's first hero (`HomeParallaxHero`) styles under `.rh` in global CSS with its own `Inter Variable` font family, so the ported design cannot change fonts or elements on other sections and routes.
 - Use HomeTypeTitle for home section headings and HomePill/home-pill for home badges, scoped to .home-page, so typing transitions reserve layout and pill styling stays consistent without affecting other routes.
+- Keep rotating heading endings in HomeTypeTitle's reveal sequence, reserving every phrase's layout and erasing only the ending, so the fixed title never retypes during rotations.
 - Define the Diamond highlight token globally and reuse diamond-ice on home, so the score phrase matches the scanner without duplicating its color.

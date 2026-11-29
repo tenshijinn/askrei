@@ -7,13 +7,15 @@ const titleText = (children: ReactNode): string => Children.toArray(children).ma
 }).join('');
 
 /** Reserve the complete title's layout while revealing letters as it enters view. */
-export const HomeTypeTitle = ({ as: Tag = 'h2', children, className = '' }: {
-  as?: 'h1' | 'h2' | 'h3'; children: ReactNode; className?: string;
+export const HomeTypeTitle = ({ as: Tag = 'h2', children, className = '', rotatingPhrases }: {
+  as?: 'h1' | 'h2' | 'h3'; children: ReactNode; className?: string; rotatingPhrases?: readonly string[];
 }) => {
   const ref = useRef<HTMLHeadingElement>(null);
   const text = titleText(children);
   const [visible, setVisible] = useState(false);
   const [letters, setLetters] = useState(0);
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const phrase = rotatingPhrases?.[phraseIndex]?.toLowerCase() ?? '';
 
   useEffect(() => {
     const node = ref.current;
@@ -26,19 +28,39 @@ export const HomeTypeTitle = ({ as: Tag = 'h2', children, className = '' }: {
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
+    let timer = 0;
+    let cancelled = false;
+    let activeIndex = 0;
     const start = performance.now();
-    const reveal = () => {
-      if (media.matches) { setLetters(text.length); return; }
-      const count = Math.min(text.length, Math.floor((performance.now() - start) / 24));
-      setLetters(count);
-      if (count < text.length) frame = requestAnimationFrame(reveal);
+    const cycle = (count: number, deleting: boolean) => {
+      if (cancelled || media.matches || !rotatingPhrases?.length) return;
+      const activePhrase = rotatingPhrases[activeIndex].toLowerCase();
+      setLetters(text.length + count);
+      if (!deleting && count === activePhrase.length) {
+        timer = window.setTimeout(() => cycle(count, true), 2400);
+      } else if (deleting && count === 0) {
+        activeIndex = (activeIndex + 1) % rotatingPhrases.length;
+        setPhraseIndex(activeIndex);
+        timer = window.setTimeout(() => cycle(0, false), 200);
+      } else {
+        timer = window.setTimeout(() => cycle(count + (deleting ? -1 : 1), deleting), deleting ? 40 : 65);
+      }
     };
-    setLetters(media.matches ? text.length : 0);
+    const totalLength = text.length + (rotatingPhrases?.[0]?.length ?? 0);
+    const reveal = () => {
+      if (media.matches) { setLetters(totalLength); return; }
+      const count = Math.min(totalLength, Math.floor((performance.now() - start) / 24));
+      setLetters(count);
+      if (count < totalLength) frame = requestAnimationFrame(reveal);
+      else if (rotatingPhrases?.length) cycle(rotatingPhrases[0].length, false);
+    };
+    setPhraseIndex(0);
+    setLetters(media.matches ? totalLength : 0);
     if (visible) frame = requestAnimationFrame(reveal);
-    const onMotionChange = () => { if (media.matches) setLetters(text.length); };
+    const onMotionChange = () => { if (media.matches) { clearTimeout(timer); setLetters(text.length + (rotatingPhrases?.[activeIndex]?.length ?? 0)); } };
     media.addEventListener('change', onMotionChange);
-    return () => { cancelAnimationFrame(frame); media.removeEventListener('change', onMotionChange); };
-  }, [visible, text]);
+    return () => { cancelled = true; clearTimeout(timer); cancelAnimationFrame(frame); media.removeEventListener('change', onMotionChange); };
+  }, [visible, text, rotatingPhrases]);
 
   let index = 0;
   const render = (nodes: ReactNode): ReactNode => Children.map(nodes, (child) => {
@@ -52,8 +74,12 @@ export const HomeTypeTitle = ({ as: Tag = 'h2', children, className = '' }: {
     return child;
   });
 
-  return <Tag ref={ref} className={`home-type-title ${className}`} aria-label={`> ${text}`}>
+  return <Tag ref={ref} className={`home-type-title ${className}`} aria-label={`> ${text}${phrase}`}>
     <span aria-hidden="true" className="home-title-prompt">&gt; </span>
     <span aria-hidden="true">{render(children)}</span>
+    {rotatingPhrases?.length ? <span aria-hidden="true" className="inline-grid text-home-accent align-top">
+      {rotatingPhrases.map((item) => <span key={item} className="invisible col-start-1 row-start-1">{item.toLowerCase()}</span>)}
+      <span className="col-start-1 row-start-1">{Array.from(phrase).map((letter, position) => <span key={position} className={text.length + position < letters ? 'home-type-letter' : 'home-type-letter home-type-hidden'}>{letter}</span>)}</span>
+    </span> : null}
   </Tag>;
 };

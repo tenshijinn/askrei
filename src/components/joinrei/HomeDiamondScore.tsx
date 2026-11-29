@@ -1,6 +1,7 @@
 import { HomePill as Pill } from './HomePill';
 import { HomeTypeTitle } from './HomeTypeTitle';
 import { ScrollFadeIn } from './ScrollFadeIn';
+import diamondCards from '@/assets/joinrei/diamond-wallet-cards.png.asset.json';
 
 
 const POINTS = [
@@ -36,77 +37,23 @@ const POINTS = [
   },
 ];
 
-const BREAKDOWN = [
-  { label: 'Community', value: 82 },
-  { label: 'Confidence', value: 74 },
-  { label: 'Trust', value: 66 },
-];
-
-const WalletChip = ({ net, addr }: { net: string; addr: string }) => (
-  <span className="home-pill">
-    <span>{net}</span>
-    {addr}
-  </span>
-);
-
-/** Static mockup of a bounty seeker's own Diamond Score card. */
-const ScoreMockup = () => (
-  <div className="w-full rounded-2xl border-[0.5px] border-white/10 bg-[#111112] p-5">
-    <div className="mb-4 flex items-center justify-between">
-      <span className="text-sm font-semibold text-cream">Your Diamond Hand Score</span>
-      <span className="text-[11px] text-[#e8b4a0]">Sapphire</span>
-    </div>
-
-    <div className="mb-4 flex items-center gap-4 rounded-xl border border-white/10 bg-[#131315] p-4">
-      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#221f1e] text-base font-semibold text-[#e8b4a0]">
-        73
-      </div>
-      <div className="min-w-0 flex-1">
-        <div className="flex items-baseline gap-1.5">
-          <span className="text-2xl font-semibold text-cream">73</span>
-          <span className="text-[10px] text-cream/40">/100</span>
-        </div>
-        <div className="mt-1.5 flex flex-wrap gap-1.5">
-          <WalletChip net="SOL" addr="xDb6…TJN6" />
-          <WalletChip net="EVM" addr="0x45…189f" />
-        </div>
-      </div>
-    </div>
-
-    <div className="space-y-3">
-      {BREAKDOWN.map((b) => (
-        <div key={b.label}>
-          <div className="mb-1 flex items-center justify-between text-[10px]">
-            <span className="text-cream/50">{b.label}</span>
-            <span className="text-cream/80">{b.value}</span>
-          </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-[#1d1d1f]">
-            <div className="h-full rounded-full bg-[#e8b4a0]" style={{ width: `${b.value}%` }} />
-          </div>
-        </div>
-      ))}
-    </div>
-
-    <div className="mt-4 rounded-xl border border-white/10 bg-[#0d0d0e] px-3 py-2 text-[11px] text-cream/40">
-      A higher score unlocks bounties that other people cannot see.
-    </div>
-  </div>
-);
-
 export const HomeDiamondScore = () => (
   <section className="min-h-screen snap-start relative flex items-center overflow-hidden bg-[#0f0f0f]">
     <div className="grid lg:grid-cols-2 gap-0 items-center w-full">
-      <div className="hidden lg:flex order-1 items-center justify-center px-12 py-16">
+      <div className="flex order-1 items-center justify-center px-8 lg:px-12 py-10 lg:py-16">
         <div className="w-full max-w-[520px]">
-          <ScoreMockup />
+          <img src={diamondCards.url} alt="Stacked Diamond Hand wallet score cards" width={656} height={252} className="w-full h-auto object-contain" />
         </div>
       </div>
 
       <div className="space-y-6 order-2 px-8 lg:px-16">
         <ScrollFadeIn>
-          <HomeTypeTitle as="h2" className="text-[2rem] md:text-[2.25rem] lg:text-[2.5rem] xl:text-[2.75rem] font-light text-primary leading-[1.2]">
-            Your <span className="diamond-ice">Diamond Hand Score</span> gets you paid.
-          </HomeTypeTitle>
+          <div className="text-[1.125rem] sm:text-[2rem] lg:text-[1.5rem] xl:text-[2rem] font-light text-primary leading-[1.2]">
+            <HomeTypeTitle as="h2" className="whitespace-nowrap">
+              your <span className="diamond-ice">diamond hand score</span>
+            </HomeTypeTitle>
+            <HomeTypeTitle as="h2">gets you paid</HomeTypeTitle>
+          </div>
         </ScrollFadeIn>
 
         <ScrollFadeIn delay={100}>
