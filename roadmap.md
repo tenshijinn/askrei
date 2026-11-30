@@ -9,3 +9,4 @@
 - [x] Split the home Diamond title, replace its mockup with the cleaned uploaded card image, and restore typing rotation of the aggregation title ending; verify desktop and mobile.
 - [x] Rebuild the home backing scroll stage with platform logo rows and credential logos from the reference; verify desktop and mobile.
 - [x] Include the reference's Arubaito producer credit as the user-confirmed exception to the no-Arubaito branding rule.
+- [x] Match all titles below home parallax 2 to its introductory title size and colour; verify desktop and mobile.

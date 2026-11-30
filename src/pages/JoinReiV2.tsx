@@ -18,11 +18,13 @@ const JoinReiV2 = () => {
     <div className="rei-theme home-page h-screen overflow-y-scroll snap-y snap-mandatory scrollbar-hide bg-background">
       <HomeParallaxHero />
       <ScrollVideoHero />
-      <HomeAggregation />
-      <HomeAgentTabs />
-      <HomeDiamondScore />
-      <HomeReferral />
-      <HomeDemoSection />
+      <div className="home-following-titles contents">
+        <HomeAggregation />
+        <HomeAgentTabs />
+        <HomeDiamondScore />
+        <HomeReferral />
+        <HomeDemoSection />
+      </div>
     </div>
   );
 };

@@ -577,6 +577,17 @@
 }
 
 .home-page .home-type-title { text-transform: none; letter-spacing: 0; }
+.home-page .home-following-titles .home-type-title {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  color: hsl(var(--primary));
+}
+@media (min-width: 640px) {
+  .home-page .home-following-titles .home-type-title { font-size: 1.25rem; }
+}
+@media (min-width: 1024px) {
+  .home-page .home-following-titles .home-type-title { font-size: 1.5rem; line-height: 2rem; }
+}
 .home-page .text-home-accent { color: var(--home-accent); }
 .home-page .text-home-scroll-copy { color: var(--home-scroll-copy); }
 .home-page .home-consolas { font-family: Consolas, 'SF Mono', Menlo, monospace; }
