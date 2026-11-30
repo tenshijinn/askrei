@@ -49,18 +49,6 @@ const XPill = () => (
   </div>
 );
 
-const GrokPill = () => (
-  <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#181818] border border-primary/20">
-    <span className="text-xs text-cream/80 font-mono">Powered by Grok</span>
-  </div>
-);
-
-const HermesPill = () => (
-  <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#181818] border border-primary/20">
-    <span className="text-xs text-cream/80 font-mono">Powered by Hermes</span>
-  </div>
-);
-
 const SinglePill = ({ children }: { children: React.ReactNode }) => (
   <div className="flex items-center gap-3 flex-wrap pt-4">{children}</div>
 );
@@ -139,7 +127,6 @@ export const JoinReiChatDemo = () => {
             extra={
               <SinglePill>
                 <MatchesSkillsPill />
-                <SimplePill label="Web3 Growth Engine" />
               </SinglePill>
             }
           >
@@ -165,8 +152,6 @@ export const JoinReiChatDemo = () => {
             extra={
               <SinglePill>
                 <XPill />
-                <GrokPill />
-                <HermesPill />
               </SinglePill>
             }
           >

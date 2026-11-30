@@ -7,7 +7,7 @@ import { DiamondFiltration } from './DiamondFiltration';
 import twitterVerifiedBadge from '@/assets/joinrei/twitter-verified-badge.png';
 import agentVideo from '@/assets/joinrei/rei-on-X.webm.asset.json';
 
-const TAB_DURATION = 8000;
+const TAB_DURATION = 16000;
 
 type Tab = 'chatbot' | 'agent';
 
@@ -84,7 +84,7 @@ export const JoinReiValueProp = () => {
   return (
     <section className="min-h-screen snap-start relative flex items-center overflow-hidden bg-[#0f0f0f]">
       {/* Tabs */}
-      <div className="absolute top-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2">
+      <div className="absolute top-20 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2">
         <div className="flex border border-primary/25 rounded-sm overflow-hidden bg-[#141414]">
           {(['chatbot', 'agent'] as Tab[]).map((t) => (
             <button

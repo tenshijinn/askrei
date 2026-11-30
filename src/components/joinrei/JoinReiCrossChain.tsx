@@ -7,6 +7,10 @@ import platTaskon from '@/assets/joinrei/logo-plat-taskon.png.asset.json';
 import platGalxe from '@/assets/joinrei/logo-plat-galxe.png.asset.json';
 import platScribble from '@/assets/joinrei/logo-plat-scribble.png.asset.json';
 import platSuperteam from '@/assets/joinrei/logo-plat-superteam-earn.png.asset.json';
+import platPumpfun from '@/assets/joinrei/home-backing/pumpfun.png.asset.json';
+import platNs from '@/assets/joinrei/home-backing/ns.png.asset.json';
+import platQuestn from '@/assets/joinrei/home-backing/questn.png.asset.json';
+import platMakefun from '@/assets/joinrei/home-backing/makefun.png.asset.json';
 
 const PLATFORM_LOGOS = [
   { src: platZealy.url, alt: 'Zealy' },
@@ -14,6 +18,10 @@ const PLATFORM_LOGOS = [
   { src: platGalxe.url, alt: 'Galxe' },
   { src: platScribble.url, alt: 'Scribble' },
   { src: platSuperteam.url, alt: 'Superteam Earn' },
+  { compact: true, src: platPumpfun.url, alt: 'pump.fun GO' },
+  { compact: true, src: platNs.url, alt: 'ns.com' },
+  { compact: true, src: platQuestn.url, alt: 'QuestN' },
+  { compact: true, src: platMakefun.url, alt: 'make.fun' },
 ];
 
 const rotatingWords = ['Chains', 'Platforms', 'Communities', 'Borders'];
@@ -30,7 +38,7 @@ const PlatformTicker = () => {
       <div className="xchain-ticker-viewport">
         <div className="xchain-ticker-track" style={{ animationPlayState: paused ? 'paused' : 'running' }}>
           {[...PLATFORM_LOGOS, ...PLATFORM_LOGOS].map((l, i) => (
-            <img key={i} src={l.src} alt={l.alt} className="h-10 w-auto object-contain opacity-60 shrink-0" />
+            <img key={i} src={l.src} alt={l.alt} className={`${'compact' in l ? 'h-5' : 'h-10'} w-auto object-contain opacity-60 shrink-0`} />
           ))}
         </div>
       </div>
@@ -38,7 +46,7 @@ const PlatformTicker = () => {
         .xchain-ticker-viewport { overflow: hidden; width: 100%; }
         .xchain-ticker-track {
           display: flex; align-items: center; gap: 3rem; width: max-content;
-          animation: xchain-ticker 40s linear infinite;
+          animation: xchain-ticker 72s linear infinite;
         }
         @keyframes xchain-ticker {
           from { transform: translateX(0); }

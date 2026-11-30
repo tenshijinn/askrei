@@ -202,10 +202,8 @@ export const JoinReiCampaignTracking = () => {
                 Promote and Track Your Bounty Campaign
               </h2>
               <p className="mt-6 text-sm md:text-base font-mono text-primary/70 leading-relaxed max-w-md">
-                Publish your bounty to Rei's matched feed and watch it work in real time. Impressions, clicks and
-                click-through rate update live, while the participants panel shows exactly which Rei members engaged —
-                complete with their Diamond score, community, confidence and trust signals. No guessing who showed up:
-                see the diamond hands and filter out the farmers.
+                When you promote your bounty campaign with Rei, the platform tracks the Impressions, Clicks and
+                Click-Through Rate with a defined separation for user types.
               </p>
             </div>
           </ScrollFadeIn>
