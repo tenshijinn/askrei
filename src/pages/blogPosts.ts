@@ -14,8 +14,21 @@ import referToEarnBanner from "@/assets/articles/refer-to-earn.png.asset.json";
 import jupiterBanner from "@/assets/articles/jupiter-cac.png.asset.json";
 import cryptoTasksBanner from "@/assets/articles/crypto-tasks-hero.jpg.asset.json";
 import ansemBanner from "@/assets/articles/ansem.png.asset.json";
+import bountyHunterBanner from "@/assets/articles/crypto-bounty-hunter.webp.asset.json";
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "how-to-find-crypto-bounties-in-2026",
+    title: "How to Find Crypto Bounties in 2026 (and Spot the Fakes)",
+    date: "Dec 2026",
+    category: "Guides",
+    excerpt:
+      "Where to find crypto bounties, how to spot scams and whether the payout is worth your time — plus a simple first-week plan.",
+    file: "/blog/find-crypto-bounties-2026.html",
+    description:
+      "Find crypto bounties in 2026 through quest platforms, Discord, X and aggregators. Vet programmes, compare rewards and spot the fakes before you start.",
+    image: bountyHunterBanner.url,
+  },
   {
     slug: "best-platforms-to-earn-crypto-for-tasks",
     title: "Best Platforms to Earn Crypto for Tasks in 2026",
