@@ -11,3 +11,4 @@
 - [x] Include the reference's Arubaito producer credit as the user-confirmed exception to the no-Arubaito branding rule.
 - [x] Match all titles below home parallax 2 to its introductory title size and colour; verify desktop and mobile.
 - [x] Add the uploaded crypto bounty hunting article with on-brand cover and safety artwork, include it in articles and the featured menu, and verify desktop/mobile.
+- [x] Add three uploaded articles (avoiding bounty bots, AI bounty finding, best AI chatbot) with on-brand cover and in-article artwork; verify desktop/mobile.

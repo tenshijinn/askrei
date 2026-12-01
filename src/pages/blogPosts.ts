@@ -15,8 +15,47 @@ import jupiterBanner from "@/assets/articles/jupiter-cac.png.asset.json";
 import cryptoTasksBanner from "@/assets/articles/crypto-tasks-hero.jpg.asset.json";
 import ansemBanner from "@/assets/articles/ansem.png.asset.json";
 import bountyHunterBanner from "@/assets/articles/crypto-bounty-hunter.webp.asset.json";
+import bountyBotsBanner from "@/assets/articles/bounty-bots-gate.webp.asset.json";
+import aiBountyFinderBanner from "@/assets/articles/ai-bounty-finder.webp.asset.json";
+import aiChatbotBanner from "@/assets/articles/ai-chatbot-lineup.webp.asset.json";
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "how-projects-can-avoid-bots-in-bounty-campaigns",
+    title: "How Projects Can Avoid Bots in Bounty Campaigns (2026 Guide)",
+    date: "Dec 2026",
+    category: "Guides",
+    excerpt:
+      "Five layered defences against bots and sybil wallets: wallet checks, light verification, smarter task design, reputation gating and staged payouts.",
+    file: "/blog/avoid-bots-in-bounty-campaigns.html",
+    description:
+      "Stop bots and sybil wallets in bounty campaigns with five layered defences: wallet checks, light verification, task design, reputation gating and staged payouts.",
+    image: bountyBotsBanner.url,
+  },
+  {
+    slug: "can-ai-help-you-find-crypto-bounties",
+    title: "Can AI Help You Find Crypto Bounties? What Will Work in 2027",
+    date: "Dec 2026",
+    category: "Guides",
+    excerpt:
+      "AI can scan quest platforms, match bounties to your skills and filter likely junk — but the final trust decision before you connect a wallet stays with you.",
+    file: "/blog/can-ai-find-crypto-bounties.html",
+    description:
+      "AI can scan quest platforms, match crypto bounties to your skills and filter likely junk. Learn what works in 2027 and what you must still verify yourself.",
+    image: aiBountyFinderBanner.url,
+  },
+  {
+    slug: "best-ai-chatbot-for-finding-crypto-opportunities",
+    title: "Best AI Chatbot for Finding Crypto Opportunities in 2026",
+    date: "Dec 2026",
+    category: "Guides",
+    excerpt:
+      "General assistants versus a bounty-focused agent, compared on live bounties, skill matching and scam filtering — with prompts to try and a routine to verify answers.",
+    file: "/blog/best-ai-chatbot-crypto-opportunities.html",
+    description:
+      "Compare ChatGPT, Claude, Gemini, Perplexity, Grok and AskRei for finding paid crypto bounties, with prompts to try and a routine for verifying every answer.",
+    image: aiChatbotBanner.url,
+  },
   {
     slug: "how-to-find-crypto-bounties-in-2026",
     title: "How to Find Crypto Bounties in 2026 (and Spot the Fakes)",
