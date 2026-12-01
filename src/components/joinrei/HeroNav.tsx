@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import eyeFeature from '@/assets/joinrei/rei-eye-feature.png.asset.json';
+import { blogPosts } from '@/pages/blogPosts';
+import FeaturedImagePlaceholder from '@/components/FeaturedImagePlaceholder';
 
 export const scrollToHowItWorks = () => {
   const target = document.getElementById('how');
@@ -31,6 +32,7 @@ const LondonClock = () => {
 };
 
 export const HeroNav = () => {
+  const latestArticle = blogPosts[0];
   const navRef = useRef<HTMLElement>(null);
   const linksRef = useRef<HTMLUListElement>(null);
   const pillRef = useRef<HTMLSpanElement>(null);
@@ -141,13 +143,17 @@ export const HeroNav = () => {
                 <li><Link to="/agents">Use Agents <span>→</span></Link></li>
               </ul>
             </div>
-            <div className="rh-feature-col">
+            {latestArticle && <div className="rh-feature-col">
               <h6>Featured</h6>
-              <Link className="rh-feature" to="/ask">
-                <img src={eyeFeature.url} alt="Rei eye" />
-                <b>Try Rei →</b>
+              <Link className="rh-feature" to={`/articles/${latestArticle.slug}`} onClick={() => setMenuOpen(false)}>
+                {latestArticle.image ? (
+                  <img src={latestArticle.image} alt={latestArticle.title} loading="lazy" />
+                ) : (
+                  <FeaturedImagePlaceholder title={latestArticle.title} compact />
+                )}
+                <b>{latestArticle.title} →</b>
               </Link>
-            </div>
+            </div>}
             <div>
               <h6>Resources</h6>
               <ul>
