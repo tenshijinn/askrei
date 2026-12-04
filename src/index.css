@@ -633,3 +633,9 @@
   .home-page .home-backer-logos img { max-width: 210px; max-height: 54px; }
 }
 @media (prefers-reduced-motion: reduce) { .home-page .home-backer-logos a { transition: none; } }
+
+/* /ask banner title: terminal block cursor */
+.ask-title-cursor { animation: rei-blink 1s step-end infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .ask-title-cursor { animation: none; }
+}

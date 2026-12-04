@@ -269,9 +269,10 @@ const Ask = () => {
                 }}
               >
                 1 Free Search |{" "}
-                <Link to="/rei" className="hover:underline" style={{ color: "#a09e9a" }}>
-                  Signup for Unlimited Searches
-                </Link>
+                <Link to="/rei" className="underline hover:opacity-80" style={{ color: "hsl(18, 52%, 82%)" }}>
+                  Signup
+                </Link>{" "}
+                for Unlimited Searches
               </p>
             </div>
           </div>
