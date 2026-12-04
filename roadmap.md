@@ -12,3 +12,4 @@
 - [x] Match all titles below home parallax 2 to its introductory title size and colour; verify desktop and mobile.
 - [x] Add the uploaded crypto bounty hunting article with on-brand cover and safety artwork, include it in articles and the featured menu, and verify desktop/mobile.
 - [x] Add three uploaded articles (avoiding bounty bots, AI bounty finding, best AI chatbot) with on-brand cover and in-article artwork; verify desktop/mobile.
+- [x] Update home bounty stat labels and prevent fractional min-max rewards from overflowing; verify live desktop/mobile cards.

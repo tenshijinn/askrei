@@ -157,14 +157,14 @@ export const HomeParallaxHero = () => {
             </div>
           </div>
           <div className="rh-stat rh-load" style={{ animationDelay: '.22s' }}>
-            <div className="k">Avg Bounty
+            <div className="k">Avg Bounty Size
               <svg {...icon}><path d="M4 19h16" /><path d="M7 15v-3m5 3V7m5 8v-5" /></svg>
             </div>
             <div>
               <div className="v">
                 {stats?.average != null ? <><span className="u">$</span><CountUp value={Math.round(stats.average)} /></> : '—'}
               </div>
-              <div className="m">{stats?.priced ? <>last <b>{stats.priced}</b> bounties</> : '\u00a0'}</div>
+              <div className="m">{stats?.priced ? <>avg of last <b>{stats.priced}</b> bounties</> : '\u00a0'}</div>
             </div>
           </div>
           <div className="rh-stat rh-load" style={{ animationDelay: '.29s' }}>
@@ -172,15 +172,15 @@ export const HomeParallaxHero = () => {
               <svg {...icon}><path d="M4 12h16" /><circle cx="7" cy="12" r="2.2" /><circle cx="17" cy="12" r="2.2" /></svg>
             </div>
             <div>
-              <div className="v">
+              <div className="v rh-range-value">
                 {stats?.lowest != null && stats.highest != null ? (
                   <>
-                    <span className="u">$</span>{formatAverageUsd(stats.lowest).slice(1)}
-                    <span className="u"> – $</span>{formatAverageUsd(stats.highest).slice(1)}
+                    <span><span className="u">$</span>{formatAverageUsd(stats.lowest).slice(1)}</span>
+                    <span><span className="u">– $</span>{formatAverageUsd(stats.highest).slice(1)}</span>
                   </>
                 ) : '—'}
               </div>
-              <div className="m">{stats?.priced ? <>Range over last <b>{stats.priced}</b></> : '\u00a0'}</div>
+              <div className="m">{stats?.priced ? <>min-max reward over last <b>{stats.priced}</b></> : '\u00a0'}</div>
             </div>
           </div>
           <div className="rh-stat rh-load" style={{ animationDelay: '.36s' }}>
