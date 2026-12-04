@@ -3,6 +3,11 @@ import reiSprite from "@/assets/ask/rei-ask-sprite.webp.asset.json";
 
 const TITLE = "> AskRei";
 
+// start fetching the drawing engine as soon as this file loads, not after first paint
+const loadEngine = () => import("./reiSeasonsEngine");
+const enginePromise = typeof window !== "undefined" ? loadEngine() : null;
+enginePromise?.catch(() => {});
+
 /**
  * Banner for the /ask page: Rei's four-seasons scene rendered as ASCII glyphs,
  * cropped so Rei sits in the centre. The drawing engine loads on demand so the
@@ -37,7 +42,7 @@ const AskReiAsciiHero = () => {
     let cancelled = false;
     const animate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    import("./reiSeasonsEngine")
+    (enginePromise ?? loadEngine())
       .then(({ createReiSeasons }) => {
         if (cancelled) return;
         dispose = createReiSeasons(canvas, reiSprite.url, {
@@ -64,7 +69,7 @@ const AskReiAsciiHero = () => {
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className="absolute inset-0 block h-full w-full transition-opacity duration-700"
+        className="absolute inset-0 block h-full w-full transition-opacity duration-300"
         style={{ opacity: ready ? 1 : 0 }}
       />
       <h1

@@ -21,7 +21,6 @@ function rng(seed) { return () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.i
   t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const mix3 = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 const rgba = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
-const nextFrame = () => new Promise(r => requestAnimationFrame(() => r()));
 
 /* --- value noise + fractal noise (used to paint every surface) --- */
 const NR = rng(4242), PERM = new Uint8Array(512), VAL = new Float32Array(256);
@@ -366,23 +365,38 @@ function paintMist() {
   g.putImageData(img, 0, 0);
 }
 
-// Build everything, time-sliced so the progress bar keeps moving
-async function paintAll(progress) {
-  const steps = 1 + 2 + 4 * 4 + TREE_DEFS.length + 1; let done = 0;
-  const tick = async (msg) => { done++; progress(done / steps, msg); await nextFrame(); };
+// Only the opening season is painted before the first frame; the other three
+// are painted one small step at a time while the scene is already on screen.
+const SEASON_TREE_STATES = [[0], [1], [2, 3], [4]];
+let seasonsReady = 0;       // seasons 0..seasonsReady-1 are fully painted
+const FIELDS = {};
+function seasonSteps(s) {
+  const steps = [
+    () => { PLATES.sky[s] = paintSky(s, FIELDS.sky); },
+    () => { PLATES.ridges[s] = paintRidges(s, FIELDS.ridges); },
+  ];
+  for (const [key, , haze] of LAYERS.slice(2)) steps.push(() => { PLATES[key][s] = paintGround(key, s, FIELDS[key], haze); });
+  for (const tr of TREES) steps.push(() => { for (const st of SEASON_TREE_STATES[s]) tr.sprites[st] = paintTreeSprite(tr, st); });
+  return steps;
+}
+const breathe = () => new Promise(r => setTimeout(r, 0));   // let typing and clicks through between chunks
+async function paintFirstSeason() {
   TREES = TREE_DEFS.map(buildTree);
-  paintMist(); await tick('mist');
-  const sf = skyFields(); await tick('sky');
-  PLATES.sky = []; for (let s = 0; s < 4; s++) PLATES.sky.push(paintSky(s, sf));
-  const rf = ridgeFields(); await tick('mountains');
-  PLATES.ridges = []; for (let s = 0; s < 4; s++) PLATES.ridges.push(paintRidges(s, rf));
-  for (const [key, , haze] of LAYERS.slice(2)) {
-    const f = groundFields(key); PLATES[key] = [];
-    for (let s = 0; s < 4; s++) { PLATES[key].push(paintGround(key, s, f, haze)); await tick(key); }
+  paintMist();
+  FIELDS.sky = skyFields(); FIELDS.ridges = ridgeFields();
+  for (const [key] of LAYERS) PLATES[key] = [];
+  for (const [key] of LAYERS.slice(2)) FIELDS[key] = groundFields(key);
+  const steps = seasonSteps(0);
+  for (let i = 0; i < steps.length; i++) { if (i % 3 === 0) { await breathe(); if (disposed) return; } steps[i](); }
+  for (const tr of TREES) { tr.tmp = document.createElement('canvas'); tr.tmp.width = tr.sprites[0].width; tr.tmp.height = tr.sprites[0].height; }
+  seasonsReady = 1;
+}
+const idle = () => new Promise(r => window.requestIdleCallback ? window.requestIdleCallback(() => r(), { timeout: 120 }) : setTimeout(r, 30));
+async function paintRemainingSeasons() {
+  for (let s = 1; s < 4; s++) {
+    for (const step of seasonSteps(s)) { await idle(); if (disposed) return; step(); }
+    seasonsReady = s + 1;
   }
-  for (const tr of TREES) { for (let st = 0; st < 5; st++) tr.sprites.push(paintTreeSprite(tr, st));
-    tr.tmp = document.createElement('canvas'); tr.tmp.width = tr.sprites[0].width; tr.tmp.height = tr.sprites[0].height; await tick('trees'); }
-  await tick('done');
 }
 
 /* =====================================================================
@@ -629,32 +643,15 @@ const finalMat = new THREE.ShaderMaterial({ vertexShader: VS, depthTest: false, 
     }` });
 function pass(mat, target) { quad.material = mat; renderer.setRenderTarget(target); renderer.render(quadScene, quadCam); }
 
-const PALETTES = [];
-const toVec = (cs) => cs.map(c => new THREE.Vector3(c[0] / 255, c[1] / 255, c[2] / 255));
-function learnPalettes() {
-  const sw = sc.width, sh = sc.height; sc.width = 400; sc.height = 225; fitScenes(400, 225); g = g1;
-  const grab = (px) => { const d = g.getImageData(0, 0, sc.width, sc.height).data; for (let i = 0; i < d.length; i += 4 * 3) px.push([d[i], d[i + 1], d[i + 2]]); };
-  for (let s = 0; s < 4; s++) {
-    const px = [];
-    for (let v = 0; v < 2; v++) { S.forced = { k: s, v }; updateSeasons(0); paintScene(0, 3 + v * 2, 0); grab(px); }
-    PALETTES.push(toVec(kmeans(px, NPAL)));
-  S.forced = null;
-  sc.width = sw; sc.height = sh;
-}
-}
-function kmeans(px, k) {
-  px.sort((a, b) => (a[0] + a[1] + a[2]) - (b[0] + b[1] + b[2]));
-  let cent = Array.from({ length: k }, (_, i) => px[Math.floor((i + .5) / k * px.length)].slice());
-  for (let it = 0; it < 10; it++) {
-    const sum = cent.map(() => [0, 0, 0, 0]);
-    for (const p of px) { let bi = 0, bd = 1e9; for (let j = 0; j < k; j++) { const c = cent[j], d = (p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2 + (p[2] - c[2]) ** 2; if (d < bd) { bd = d; bi = j; } }
-      const s = sum[bi]; s[0] += p[0]; s[1] += p[1]; s[2] += p[2]; s[3]++; }
-    cent = cent.map((c, j) => sum[j][3] ? [sum[j][0] / sum[j][3], sum[j][1] / sum[j][3], sum[j][2] / sum[j][3]] : c);
-  }
-  cent.sort((a, b) => (a[0] + a[1] + a[2]) - (b[0] + b[1] + b[2]));
-  cent[0] = cent[0].map(v => v * .5); cent[k - 1] = [248, 244, 238];
-  return cent;
-}
+// Colour palettes per season (24 each). The scene is seeded, so these are the
+// values the artwork's palette-learning step always produced; keeping them
+// fixed skips that step at startup. Re-derive them if the painting changes.
+const PALETTES = [
+  [[0.0465,0.0683,0.0401],[0.119,0.1877,0.1037],[0.1489,0.2263,0.1342],[0.2076,0.1919,0.1766],[0.18,0.2602,0.1552],[0.2034,0.2861,0.1815],[0.2326,0.3178,0.1815],[0.3071,0.2303,0.2013],[0.2346,0.2807,0.2614],[0.2685,0.35,0.2032],[0.2766,0.3237,0.2951],[0.4064,0.2663,0.2296],[0.3269,0.3923,0.2231],[0.3127,0.3594,0.3321],[0.5138,0.3011,0.2555],[0.3916,0.447,0.2533],[0.3638,0.4158,0.3393],[0.3818,0.3971,0.426],[0.6227,0.3641,0.3104],[0.477,0.5097,0.3243],[0.5042,0.4697,0.5149],[0.7328,0.4717,0.4081],[0.6065,0.6256,0.3846],[0.9725,0.9569,0.9333]],
+  [[0.0303,0.0497,0.0244],[0.1277,0.1555,0.0922],[0.1512,0.2228,0.1298],[0.1645,0.273,0.1433],[0.2306,0.2221,0.192],[0.2027,0.3175,0.1658],[0.3307,0.2508,0.2078],[0.2414,0.3668,0.1833],[0.2277,0.3111,0.2769],[0.2879,0.4364,0.1972],[0.4115,0.2837,0.2339],[0.272,0.3672,0.2981],[0.3534,0.4153,0.2359],[0.5017,0.2904,0.2357],[0.3278,0.4326,0.3437],[0.4857,0.3447,0.2812],[0.4,0.523,0.2441],[0.5779,0.3351,0.2727],[0.4032,0.5122,0.3758],[0.6671,0.3781,0.3109],[0.6238,0.4147,0.3413],[0.5375,0.6163,0.3593],[0.7459,0.4876,0.4014],[0.9725,0.9569,0.9333]],
+  [[0.0831,0.0592,0.0479],[0.3071,0.1553,0.0875],[0.2457,0.212,0.1738],[0.3241,0.2357,0.1479],[0.3373,0.2857,0.1537],[0.3125,0.2491,0.2305],[0.3761,0.3203,0.167],[0.4416,0.2598,0.1863],[0.3781,0.2892,0.2244],[0.4179,0.3503,0.1785],[0.4291,0.3302,0.2532],[0.4623,0.3822,0.1916],[0.5313,0.2959,0.2259],[0.4804,0.3727,0.2662],[0.5661,0.3636,0.2037],[0.5234,0.43,0.2163],[0.627,0.3337,0.2624],[0.4733,0.4212,0.3471],[0.561,0.4191,0.2976],[0.6126,0.4839,0.2617],[0.6971,0.416,0.332],[0.5809,0.5263,0.4503],[0.7573,0.5301,0.3822],[0.9725,0.9569,0.9333]],
+  [[0.069,0.061,0.0625],[0.2243,0.234,0.2524],[0.3029,0.2713,0.2799],[0.3812,0.2982,0.2955],[0.45,0.2999,0.2907],[0.3283,0.3491,0.4191],[0.4502,0.3538,0.3418],[0.5107,0.3278,0.3153],[0.3785,0.4037,0.4859],[0.551,0.3691,0.3497],[0.6033,0.4064,0.3846],[0.4125,0.4493,0.5537],[0.4471,0.4851,0.5925],[0.6643,0.4658,0.4345],[0.4801,0.5163,0.6238],[0.5051,0.5398,0.6502],[0.5352,0.5679,0.6658],[0.7727,0.5782,0.4972],[0.5717,0.6081,0.6935],[0.612,0.6525,0.7284],[0.6565,0.6946,0.7662],[0.701,0.7346,0.8005],[0.7582,0.784,0.8409],[0.9725,0.9569,0.9333]],
+].map(season => season.map(c => new THREE.Vector3(c[0], c[1], c[2])));
 
 /* ---- sizing: follows the canvas's own box, not the window ---- */
 const grid = new THREE.Vector2();
@@ -690,10 +687,15 @@ function render(t, dt) {
   blurMat.uniforms.tIn.value = rtA.texture; blurMat.uniforms.uDir.value.set(0, ty * 3); pass(blurMat, rtB);
   pass(finalMat, null);
 }
-let ready = false, fA = 0, fN = 0, checks = 0;
+let ready = false, fA = 0, fN = 0, checks = 0, held = 0;
 function frame() {
   if (disposed) return;
-  const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+  const dt = Math.min(clock.getDelta(), .05);
+  let t = clock.elapsedTime - held;
+  if (seasonsReady < 4) {   // wait at the end of the last painted season rather than fade into an unpainted one
+    const limit = seasonsReady * T_SEASON - T_CHANGE - .01;
+    if (t > limit) { held += t - limit; t = limit; }
+  }
   render(t, dt);
   fA += dt; fN++;
   if (fA >= 1) { const fps = fN / fA; fA = 0; fN = 0;   // drop detail on slow devices
@@ -705,12 +707,13 @@ const ro = new ResizeObserver(() => { if (!ready || disposed) return; onResize()
 ro.observe(canvas);
 
 (async () => {
-  try { await reiImg.decode(); } catch {}
-  await paintAll(() => {});
+  const decoded = reiImg.decode().catch(() => {});   // Rei's picture downloads while the scene is painted
+  await paintFirstSeason();
+  await decoded;
   if (disposed) return;
-  learnPalettes(); onResize();
+  onResize();
   ready = true;
-  if (animate) { clock.start(); frame(); } else still();
+  if (animate) { clock.start(); frame(); paintRemainingSeasons(); } else still();
   onReady?.();
 })();
 
