@@ -5,7 +5,7 @@ import { Loader2, Lock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { useImpressionTracker } from "@/hooks/useImpressionTracker";
-import reiLogo from "@/assets/joinrei/rei-logo.png";
+import AskReiAsciiHero from "@/components/ask/AskReiAsciiHero";
 
 const PLACEHOLDER_QUERIES = [
   "find USDC bounties",
@@ -255,24 +255,24 @@ const Ask = () => {
       <main className="flex-1 flex flex-col px-4 md:px-6 relative">
         {!submitted ? (
           <div className="flex-1 flex flex-col items-center justify-center pb-24 -mt-12">
-            <div className="w-full max-w-2xl mx-auto text-center">
-              <div
-                className="mx-auto mb-6 w-16 h-16 rounded-full flex items-center justify-center overflow-hidden"
-                style={{ background: "#141414", border: "0.5px solid hsla(0,0%,100%,0.08)" }}
-              >
-                <img src={reiLogo} alt="Rei" className="w-10 h-10 object-contain" />
+            <div className="w-full max-w-2xl mx-auto">
+              <div className="px-4">
+                <AskReiAsciiHero />
               </div>
-              <h1
-                className="text-4xl md:text-5xl font-semibold tracking-tight"
-                style={{ color: "hsl(18, 52%, 82%)" }}
+              <div className="mt-6">{renderInput("hero")}</div>
+              <p
+                className="mt-3 px-4 text-right text-xs sm:text-sm"
+                style={{
+                  color: "#7a7874",
+                  fontFamily: "'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace",
+                  letterSpacing: "0.04em",
+                }}
               >
-                Ask Rei for Bounties.
-              </h1>
-
-              <p className="mt-3" style={{ color: "#5c5a57" }}>
-                You get 1 free search.
+                1 Free Search |{" "}
+                <Link to="/rei" className="hover:underline" style={{ color: "#a09e9a" }}>
+                  Signup for Unlimited Searches
+                </Link>
               </p>
-              <div className="mt-10">{renderInput("hero")}</div>
             </div>
           </div>
         ) : (
