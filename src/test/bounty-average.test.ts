@@ -1,7 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { averageBountyUsd, bountyUsdValue, formatAverageUsd, highestBountyUsd } from '@/lib/bountyAverage';
+import { averageBountyUsd, bountyUsdValue, formatAverageUsd, formatBountyRangeUsd, highestBountyUsd } from '@/lib/bountyAverage';
 
 describe('average bounty size', () => {
+  it('compacts the 100,000–130,000 range to lowercase k amounts', () => {
+    expect(`${formatBountyRangeUsd(100_000)}–${formatBountyRangeUsd(130_000)}`).toBe('$100k–$130k');
+  });
+
+  it('compacts 100,000,000 to 100m', () => {
+    expect(formatBountyRangeUsd(100_000_000)).toBe('$100m');
+  });
+
+  it('preserves sub-dollar minimums and shortens thousands', () => {
+    expect(formatBountyRangeUsd(0.99)).toBe('$0.99');
+    expect(formatBountyRangeUsd(13_000)).toBe('$13k');
+  });
+
   it('counts dollar and stablecoin rewards at face value', () => {
     expect(bountyUsdValue('1,250 USDT')).toBe(1250);
     expect(bountyUsdValue('7.1 USD')).toBe(7.1);

@@ -59,3 +59,10 @@ export const averageBountyUsd = (
 
 export const formatAverageUsd = (n: number): string =>
   n < 1 ? `$${n.toFixed(2)}` : n >= 100_000 ? `$${(n / 1_000).toFixed(0)}K` : `$${Math.round(n).toLocaleString('en-US')}`;
+
+// Compact range labels keep the home stat cards at their original size.
+export const formatBountyRangeUsd = (n: number): string =>
+  n < 1 ? `$${n.toFixed(2)}` : `$${new Intl.NumberFormat('en-US', {
+    notation: 'compact',
+    maximumFractionDigits: n >= 1_000 ? 1 : 0,
+  }).format(n).toLowerCase()}`;

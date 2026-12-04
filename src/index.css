@@ -506,9 +506,8 @@
 .rh-stat .k svg { width: 13px; height: 13px; flex: none; }
 .rh-stat .v { font-size: 20px; font-weight: 400; letter-spacing: -.02em; line-height: 1; color: #111; font-variant-numeric: tabular-nums; margin-top: 10px; white-space: nowrap; }
 .rh-stat .v .u, .rh-stat .m { color: rgba(17,17,17,.7); }
-.rh-stat .m { font-size: 10px; margin-top: 5px; line-height: 1.4; white-space: normal; }
-.rh-stat .v.rh-range-value { display: flex; flex-wrap: wrap; gap: 4px; font-size: 16px; line-height: 1.25; letter-spacing: 0; white-space: normal; }
-.rh-stat .rh-range-value > span { white-space: nowrap; }
+.rh-stat .m { font-size: 10px; margin-top: 5px; white-space: nowrap; }
+.rh-stat .m.rh-range-note { font-size: 9px; }
 .rh-stat .m b { color: #111; font-weight: 500; }
 
 .rh a.rh-btn { font-family: var(--rh-mono); font-size: 15px; height: 50px; padding: 0 24px; border-radius: 14px; display: inline-flex; align-items: center; gap: 10px; margin-top: 34px;

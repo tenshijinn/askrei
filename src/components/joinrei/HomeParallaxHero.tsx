@@ -2,7 +2,7 @@ import { HomeTypeTitle } from './HomeTypeTitle';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import heroBack from '@/assets/joinrei/hero-back-1.webp.asset.json';
-import { formatAverageUsd } from '@/lib/bountyAverage';
+import { formatBountyRangeUsd } from '@/lib/bountyAverage';
 import { HeroNav } from './HeroNav';
 import { HeroChatPreview } from './HeroChatPreview';
 import { relativeParts, useHeroFeed, usePlatformTotals } from './useHeroStats';
@@ -52,6 +52,7 @@ export const HomeParallaxHero = () => {
   const copyRef = useRef<HTMLDivElement>(null);
   const chatColRef = useRef<HTMLDivElement>(null);
   const statsRef = useRef<HTMLDivElement>(null);
+  const rangeRef = useRef<HTMLDivElement>(null);
 
   const { data: feed } = useHeroFeed();
   const { data: totals } = usePlatformTotals();
@@ -121,6 +122,28 @@ export const HomeParallaxHero = () => {
   }, []);
 
   const stats = feed?.stats;
+  useEffect(() => {
+    const range = rangeRef.current;
+    if (!range) return;
+    const fit = () => {
+      range.style.fontSize = '';
+      const base = parseFloat(getComputedStyle(range).fontSize);
+      if (range.scrollWidth > range.clientWidth && range.clientWidth > 0) {
+        range.style.fontSize = `${Math.floor(base * range.clientWidth / range.scrollWidth * 10) / 10}px`;
+      }
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    if (range.parentElement) observer.observe(range.parentElement);
+    window.addEventListener('resize', fit);
+    let active = true;
+    document.fonts.ready.then(() => { if (active) fit(); });
+    return () => {
+      active = false;
+      observer.disconnect();
+      window.removeEventListener('resize', fit);
+    };
+  }, [stats?.lowest, stats?.highest]);
   const latest = feed?.latest;
   const count = totals?.lifetime_bounties ?? null;
   const worth = totals?.lifetime_value_usd != null && Number(totals.lifetime_value_usd) > 0
@@ -172,15 +195,15 @@ export const HomeParallaxHero = () => {
               <svg {...icon}><path d="M4 12h16" /><circle cx="7" cy="12" r="2.2" /><circle cx="17" cy="12" r="2.2" /></svg>
             </div>
             <div>
-              <div className="v rh-range-value">
+              <div className="v" ref={rangeRef}>
                 {stats?.lowest != null && stats.highest != null ? (
                   <>
-                    <span><span className="u">$</span>{formatAverageUsd(stats.lowest).slice(1)}</span>
-                    <span><span className="u">– $</span>{formatAverageUsd(stats.highest).slice(1)}</span>
+                    <span className="u">$</span>{formatBountyRangeUsd(stats.lowest).slice(1)}
+                    <span className="u">–$</span>{formatBountyRangeUsd(stats.highest).slice(1)}
                   </>
                 ) : '—'}
               </div>
-              <div className="m">{stats?.priced ? <>min-max reward over last <b>{stats.priced}</b></> : '\u00a0'}</div>
+              <div className="m rh-range-note">{stats?.priced ? <>min-max reward over last <b>{stats.priced}</b></> : '\u00a0'}</div>
             </div>
           </div>
           <div className="rh-stat rh-load" style={{ animationDelay: '.36s' }}>
